@@ -100,6 +100,24 @@ test('admin recognition comes only from the auth result', async () => {
   assert.equal(S.budapestDay(new Date('2026-11-07T23:30:00Z')), '20261108');
 });
 
+test('outbound click keys share the play slug and info does not increment', () => {
+  assert.equal(S.clickPlatform('youtube'), 'youtube');
+  assert.equal(S.clickPlatform('deezer'), 'other');
+  assert.equal(S.clickPlatform('all'), 'other');
+  assert.equal(S.clickKey('Rewritten by Light', 'youtube'), 'click-rewritten-by-light-youtube-e1');
+  assert.equal(S.clickKey('Darkness Cover Me (darkpop version)', 'soundcloud'), 'click-darkness-cover-me-darkpop-version-soundcloud-e1');
+  assert.equal(S.clickKey('Let Me Thaw', 'soundcloud'), 'click-let-me-thaw-soundcloud-e1');
+  const read = S.clickRead('Let Me Thaw', 'soundcloud');
+  assert.equal(read.increments, false);
+  assert.equal(read.op, 'info');
+  assert.match(read.url, /\/info\/deaduniversemusic\/click-let-me-thaw-soundcloud-e1$/);
+  assert.equal(mainJs.includes('/hit/'), false);
+  assert.match(mainJs, /keepalive:\s*true/);
+  assert.match(mainJs, /mode:\s*'no-cors'/);
+  assert.match(mainJs, /navigator\.webdriver/);
+  assert.match(mainJs, /addEventListener\('auxclick'/);
+});
+
 test('counter URLs can only read, hit, or info a well-formed key', () => {
   assert.match(S.counterUrl('get', 'alltime-e1'), /\/get\/deaduniversemusic\/alltime-e1$/);
   assert.match(S.counterUrl('hit', 'like-b4bylon-e1'), /\/hit\/deaduniversemusic\/like-b4bylon-e1$/);
@@ -123,16 +141,16 @@ test('the page wires reads and hits through the policy and does not treat opt-ou
   assert.equal(communityJs.includes('du_count_exclude'), false);
   assert.match(communityJs, /publishIdentity\(!u \|\| adminKnown\)/);
   assert.match(communityJs, /identityDetail\(\{ resolved, isAdmin: admin/);
-  assert.match(indexHtml, /stats-policy\.js\?v=65/);
-  assert.match(indexHtml, /main\.js\?v=65/);
+  assert.match(indexHtml, /stats-policy\.js\?v=66/);
+  assert.match(indexHtml, /main\.js\?v=66/);
   assert.match(indexHtml, /community\.js\?v=53/);
-  assert.match(indexHtml, /style\.css\?v=65/);
+  assert.match(indexHtml, /style\.css\?v=66/);
   assert.match(indexHtml, /src="assets\/covers\/the_traveller\.jpg" alt="The Traveller cover art"/);
   assert.match(indexHtml, /href="https:\/\/www\.youtube\.com\/@AdamMaczo" target="_blank" rel="noopener noreferrer">YouTube/);
   assert.match(indexHtml, /href="https:\/\/x\.com\/Refused81" target="_blank" rel="noopener noreferrer">X/);
   assert.match(indexHtml, /href="#">Spotify<\/a><a href="#">Instagram<\/a>/);
   assert.match(mainJs, /bindOnsitePreview\(a, spec\.countAs \|\| spec\.title\)/);
-  assert.match(mainJs, /assets\/tracks\/the_traveller\.flac\?v=65/);
+  assert.match(mainJs, /assets\/tracks\/the_traveller\.flac\?v=66/);
   assert.match(mainJs, /count: false/);
   assert.match(mainJs, /kind: 'onsite'/);
   assert.equal(mainJs.includes('/hit/'), false);
