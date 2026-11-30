@@ -1,9 +1,13 @@
-// Visit, like, and on-site play counting policy. Pure logic, no DOM.
-// Song likes, visits, and qualified on-site plays are Abacus integers
-// (namespace deaduniversemusic). They are not Firebase community data.
+// Visit, like, on-site play, and outbound-click counting policy. Pure logic, no DOM.
+// Song likes, visits, qualified on-site plays, and outbound listen clicks are
+// Abacus integers (namespace deaduniversemusic). They are not Firebase community data.
 // COUNTER_EPOCH is independent of the ?v= cache buster: bump it only when the
 // displayed visit and like counters should start over. Play keys share the
 // epoch but are new names, so adding them does not reset visits or likes.
+// Outbound clicks use click-<slug>-<platform>-e1. The slug is the same one as
+// play-<slug>-e1 and like-<slug>-e1. Platform is youtube, soundcloud, spotify,
+// apple, or other. Read a click total without incrementing it:
+// GET /info/deaduniversemusic/<key>. A hit is a separate request and adds one.
 (function (factory) {
   var api = factory();
   if (typeof module === 'object' && module && module.exports) module.exports = api;
@@ -38,6 +42,20 @@
   function likeKey(title) { return 'like-' + slug(title) + '-' + EPOCH; }
   function legacyLikeKey(title) { return 'like-' + slug(title); }
   function playKey(title) { return 'play-' + slug(title) + '-' + EPOCH; }
+  var CLICK_PLATFORMS = { youtube: 1, soundcloud: 1, spotify: 1, apple: 1 };
+  function clickPlatform(name) {
+    return CLICK_PLATFORMS[name] ? name : 'other';
+  }
+  function clickKey(title, platform) {
+    var id = slug(title);
+    var plat = clickPlatform(platform);
+    if (!id) throw new Error('refusing click key');
+    return 'click-' + id + '-' + plat + '-' + EPOCH;
+  }
+  function clickRead(title, platform) {
+    var key = clickKey(title, platform);
+    return { key: key, op: 'info', url: counterUrl('info', key), increments: false };
+  }
   function isPlaybackKey(key) {
     return typeof key === 'string' && new RegExp('^play-[a-z0-9]+(?:-[a-z0-9]+)*-' + EPOCH + '$').test(key);
   }
@@ -382,6 +400,7 @@
     PLAY_QUALIFY_MS: PLAY_QUALIFY_MS, PLAY_MAX_STEP_MS: PLAY_MAX_STEP_MS, PLAY_RETRY_MS: PLAY_RETRY_MS,
     EXCLUDE_CONFIRM: EXCLUDE_CONFIRM, INCLUDE_CONFIRM: INCLUDE_CONFIRM, STORAGE_FAIL: STORAGE_FAIL,
     apiBase: apiBase, slug: slug, likeKey: likeKey, legacyLikeKey: legacyLikeKey, playKey: playKey,
+    clickPlatform: clickPlatform, clickKey: clickKey, clickRead: clickRead,
     isPlaybackKey: isPlaybackKey, assertPlaybackKey: assertPlaybackKey, planPlaybackClear: planPlaybackClear,
     dayKey: dayKey, legacyDayKey: legacyDayKey, alltimeKey: alltimeKey, legacyAlltimeKey: legacyAlltimeKey,
     likeStorageKey: likeStorageKey, legacyLikeStorageKey: legacyLikeStorageKey, visitHitStorageKey: visitHitStorageKey,
