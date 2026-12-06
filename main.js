@@ -302,8 +302,8 @@ TRACKS.forEach(t => {
 });
 const teaserCard = document.querySelector('#exclusive .lockcard');
 // Not a TRACKS entry, so the counter tools leave this title alone.
-if (teaserCard) mountPreview(teaserCard, { title: 'The Traveller', cover: 'assets/covers/the_traveller.jpg', preview: 'assets/tracks/the_traveller.flac?v=66', count: false });
-// Outbound listen clicks on catalog cards only. The Traveller card has no data-out
+if (teaserCard) mountPreview(teaserCard, { title: 'The Traveler', cover: 'assets/covers/the_traveller.jpg', preview: 'assets/tracks/the_traveller.flac?v=66', count: false });
+// Outbound listen clicks on catalog cards only. The Traveler card has no data-out
 // links and is not counted. One count per anchor per 2s; navigation is left alone.
 const outboundClickAt = new WeakMap();
 function noteOutboundClick(e) {

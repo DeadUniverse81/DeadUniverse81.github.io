@@ -228,7 +228,7 @@ try {
     previews: DU.onsitePreviews.length,
     ambient: DU.onsitePreviews.some(p => p.audio && p.audio.id === 'ambient'),
     teaser: !!document.querySelector('.lk-play:not([hidden])'),
-    teaserTitles: DU.onsitePreviews.map(p => p.title).filter(t => /traveller/i.test(t || '')),
+    teaserTitles: DU.onsitePreviews.map(p => p.title).filter(t => /travell?er/i.test(t || '')),
     teaserCard: (() => {
       const card = document.querySelector('#exclusive .lockcard');
       return {
@@ -249,7 +249,7 @@ try {
   })`);
   console.log('WIRED', JSON.stringify(wired));
   if (wired.previews !== 11 || wired.ambient || wired.teaser || wired.teaserTitles.length) fail('on-site binding was not limited to the catalog previews');
-  if (wired.teaserCard.title !== 'The Traveller' || !/beta preview/i.test(wired.teaserCard.note) || !wired.teaserCard.player || !wired.teaserCard.loop || !wired.teaserCard.seek || wired.teaserCard.like || wired.teaserCard.playstat || wired.teaserCard.src !== 'assets/tracks/the_traveller.flac?v=66' || wired.teaserCard.cover !== 'assets/covers/the_traveller.jpg' || wired.teaserCard.alt !== 'The Traveller cover art') fail('traveller teaser player ' + JSON.stringify(wired.teaserCard));
+  if (wired.teaserCard.title !== 'The Traveler' || !/beta preview/i.test(wired.teaserCard.note) || !wired.teaserCard.player || !wired.teaserCard.loop || !wired.teaserCard.seek || wired.teaserCard.like || wired.teaserCard.playstat || wired.teaserCard.src !== 'assets/tracks/the_traveller.flac?v=66' || wired.teaserCard.cover !== 'assets/covers/the_traveller.jpg' || wired.teaserCard.alt !== 'The Traveler cover art') fail('traveller teaser player ' + JSON.stringify(wired.teaserCard));
   if (wired.external < 8) fail('external links missing');
   if (wired.keys.length !== 11 || wired.keys.some(k => !k.startsWith('play-') || !k.endsWith('-e1'))) fail('play keys ' + wired.keys.join(','));
 
