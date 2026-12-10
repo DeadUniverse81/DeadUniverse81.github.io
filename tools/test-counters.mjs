@@ -142,7 +142,7 @@ test('the page wires reads and hits through the policy and does not treat opt-ou
   assert.match(communityJs, /publishIdentity\(!u \|\| adminKnown\)/);
   assert.match(communityJs, /identityDetail\(\{ resolved, isAdmin: admin/);
   assert.match(indexHtml, /stats-policy\.js\?v=66/);
-  assert.match(indexHtml, /main\.js\?v=66/);
+  assert.match(indexHtml, /main\.js\?v=67/);
   assert.match(indexHtml, /community\.js\?v=53/);
   assert.match(indexHtml, /style\.css\?v=66/);
   assert.match(indexHtml, /src="assets\/covers\/the_traveller\.jpg\?v=67" alt="The Traveler cover art"/);
