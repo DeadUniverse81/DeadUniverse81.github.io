@@ -145,7 +145,7 @@ test('the page wires reads and hits through the policy and does not treat opt-ou
   assert.match(indexHtml, /main\.js\?v=66/);
   assert.match(indexHtml, /community\.js\?v=53/);
   assert.match(indexHtml, /style\.css\?v=66/);
-  assert.match(indexHtml, /src="assets\/covers\/the_traveller\.jpg" alt="The Traveler cover art"/);
+  assert.match(indexHtml, /src="assets\/covers\/the_traveller\.jpg\?v=67" alt="The Traveler cover art"/);
   assert.match(indexHtml, /href="https:\/\/www\.youtube\.com\/@AdamMaczo" target="_blank" rel="noopener noreferrer">YouTube/);
   assert.match(indexHtml, /href="https:\/\/x\.com\/Refused81" target="_blank" rel="noopener noreferrer">X/);
   assert.match(indexHtml, /href="#">Spotify<\/a><a href="#">Instagram<\/a>/);
